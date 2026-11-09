@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#030816" />
+  <meta name="description" content="A breathtaking, fully interactive 3D winter night experience inspired by 'Snowman' by Sia. Complete with customizable moon, realistic snowfall, interactive snow terrain, 3D snowman, northern lights, and synchronized lyrics." />
+  
+  <title>Snowman — Sia · Interactive 3D Winter Night</title>
+
+  <!-- Snowflake SVG Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>" />
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+</head>
+<body>
+
+  <!-- Full-Screen 3D WebGL Canvas Container -->
+  <div id="webgl-canvas-container" aria-label="3D Winter Night Canvas"></div>
+
+  <!-- Synchronized Atmospheric Lyrics Overlay -->
+  <div id="lyrics-container" class="lyrics-overlay" aria-live="polite">
+    <div class="lyrics-card">
+      <div class="lyric-line lyric-prev" id="lyric-prev"></div>
+      <div class="lyric-line lyric-active" id="lyric-active">
+        <span class="lyric-text" id="lyric-active-text">Winter Night · Snowman by Sia</span>
+      </div>
+      <div class="lyric-line lyric-next" id="lyric-next"></div>
+    </div>
+  </div>
+
+  <!-- Initial "Enter the Winter" Intro Screen (Satisfies browser audio autoplay policies) -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Welcome to Snowman Winter Experience">
+    <div class="intro-backdrop-stars"></div>
+    
+    <!-- <div class="intro-card">
+      <div class="intro-badge">
+        <span class="snowflake-spin">❄</span>
+        <span>Immersive 3D Experience</span>
+      </div> -->
+
+      <h1 class="intro-title">Snowman</h1>
+      <div class="intro-subtitle">A Winter Symphony · Sia</div>
+
+      <p class="intro-desc">Step into a quiet winter night, shape the world, and add your own music and timestamped lyrics.</p>
+
+      <button class="btn-enter-winter" id="btn-enter-winter" autofocus>
+        <span>Enter the Winter</span>
+        <span aria-hidden="true">❄️</span>
+      </button>
+
+      <div class="intro-hint">
+        Click or press Space / Enter </br>· Sorry for misalignment of lyrices or wrong lyrics
+      </div>
+    </div>
+  </div>
+
+  <!-- Third-party CDN Dependencies -->
+  <!-- 1. Three.js r128 Core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- 2. Three.js OrbitControls -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- 3. GSAP 3.12 for Cinematic Camera & UI Interpolations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Modular Application Scripts -->
+  <!-- 1. Centralized Reactive State & Presets -->
+  <script src="js/config.js"></script>
+  <!-- 2. Web Audio API Engine & Procedural Snowman Synthesizer -->
+  <script src="js/audio.js"></script>
+  <!-- 3. Real-Time Synchronized Lyrics Engine -->
+  <script src="js/lyrics.js"></script>
+  <!-- 4. 3D Procedural Moon & Volumetric Glow System -->
+  <script src="js/moon.js"></script>
+  <!-- 5. GPU Particle Snowfall & Wind Simulation -->
+  <script src="js/snow.js"></script>
+  <!-- 6. Procedural 3D Snowman Character -->
+  <script src="js/snowman.js"></script>
+  <!-- 7. Dynamic Displacement Snow Terrain -->
+  <script src="js/ground.js"></script>
+  <!-- 8. Environment (Aurora Borealis, Cabin, Pines, Stars) -->
+  <script src="js/environment.js"></script>
+  <!-- 9. Three.js Scene, Camera, Filmic Renderer & Shadows -->
+  <script src="js/scene.js"></script>
+  <!-- 10. Glassmorphic Settings UI, HUD & Music Player -->
+  <script src="js/ui.js"></script>
+  <!-- 11. Application Bootstrap & Intro Transition -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

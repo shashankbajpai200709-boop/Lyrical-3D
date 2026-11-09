@@ -1,0 +1,683 @@
+/* ============================================================================
+   SNOWMAN BY SIA — 3D WINTER NIGHT EXPERIENCE: MAIN STYLESHEET
+   ============================================================================
+   Aesthetics:
+   - Deep Midnight Blue (#030816, #0a162b) & Ice Blue (#a5d8ff, #74c0fc)
+   - Silver, pristine snow white, soft lavender accents (#d0bfff)
+   - Ethereal glassmorphism: backdrop-filter blur, hairline luminous borders
+   - Poetic serif typography for lyrics, modern monospace/sans for controls
+   ============================================================================ */
+
+/* ─── GOOGLE FONTS ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ─── DESIGN TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --bg-dark:           #030816;
+  --bg-deep-blue:      #071329;
+  --bg-glass:          rgba(7, 19, 41, 0.65);
+  --bg-glass-card:     rgba(10, 24, 52, 0.72);
+  --bg-glass-input:    rgba(14, 32, 66, 0.6);
+
+  --text-primary:      #f4f8ff;
+  --text-secondary:    #a5c2f0;
+  --text-muted:        #6887b8;
+  --text-glow:         rgba(215, 235, 255, 0.85);
+
+  --ice-blue:          #a5d8ff;
+  --ice-blue-bright:   #d0ebff;
+  --ice-cyan:          #66d9e8;
+  --aurora-green:      #2af598;
+  --soft-lavender:     #d0bfff;
+  --warm-gold:         #ffd43b;
+
+  --border-glass:      rgba(165, 216, 255, 0.18);
+  --border-glass-glow: rgba(165, 216, 255, 0.38);
+
+  --font-serif:        'Cormorant Garamond', Georgia, serif;
+  --font-sans:         'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:         'JetBrains Mono', monospace;
+
+  --radius-xs:         4px;
+  --radius-sm:         8px;
+  --radius-md:         14px;
+  --radius-lg:         20px;
+  --radius-pill:       9999px;
+
+  --shadow-ambient:    0 8px 32px 0 rgba(0, 4, 15, 0.65);
+  --shadow-glow:       0 0 24px rgba(165, 216, 255, 0.22);
+  --shadow-glow-cyan:  0 0 32px rgba(102, 217, 232, 0.28);
+}
+
+/* ─── RESET & BASE ──────────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  user-select: none;
+  touch-action: none;
+}
+
+/* Canvas Container */
+#webgl-canvas-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+#webgl-canvas-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* ─── INTRO EXPERIENCE OVERLAY ("ENTER THE WINTER") ─────────────────── */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #0a1b38 0%, #030816 75%, #01030a 100%);
+  transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 24px;
+  text-align: center;
+}
+
+.intro-overlay.fade-out {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.intro-backdrop-stars {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 40px 70px, #b0d4ff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 160px 120px, #88c0ff, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.45;
+  animation: starTwinkle 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes starTwinkle {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.65; }
+}
+
+.intro-card {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.intro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(165, 216, 255, 0.08);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--ice-blue);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  backdrop-filter: blur(8px);
+}
+
+.intro-badge .snowflake-spin {
+  display: inline-block;
+  animation: spinSlow 12s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.intro-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 9vw, 5.2rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  line-height: 1.05;
+  text-shadow: 0 0 45px rgba(165, 216, 255, 0.5), 0 0 80px rgba(116, 192, 252, 0.25);
+  margin-bottom: 12px;
+}
+
+.intro-subtitle {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.intro-desc {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: #d8e5f8;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  max-width: 460px;
+}
+
+.btn-enter-winter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 38px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #030816;
+  background: linear-gradient(135deg, #ffffff 0%, #d0ebff 100%);
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: 0 0 35px rgba(208, 235, 255, 0.45), 0 8px 24px rgba(0, 0, 0, 0.6);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-enter-winter::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-enter-winter:hover::before {
+  left: 100%;
+}
+
+.btn-enter-winter:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 50px rgba(208, 235, 255, 0.7), 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+
+.btn-enter-winter:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.intro-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-top: 20px;
+  font-family: var(--font-mono);
+}
+
+/* ─── HUD TOP CONTROL BAR ───────────────────────────────────────────── */
+.hud-topbar {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-ambient);
+  pointer-events: auto;
+}
+
+.hud-logo-icon {
+  font-size: 1.1rem;
+}
+
+.hud-logo-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-style: italic;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+
+.hud-logo-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  padding-left: 10px;
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-ambient);
+  transition: all 0.25s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(16, 36, 74, 0.85);
+  border-color: var(--border-glass-glow);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.hud-btn-accent {
+  background: rgba(165, 216, 255, 0.12);
+  border-color: rgba(165, 216, 255, 0.35);
+  color: var(--ice-blue-bright);
+}
+
+.hud-btn-accent.active {
+  background: var(--ice-blue);
+  color: #030816;
+  border-color: var(--ice-blue);
+  box-shadow: 0 0 20px rgba(165, 216, 255, 0.5);
+}
+
+.hud-badge-key {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.15);
+  color: inherit;
+}
+
+.hud-btn-icon {
+  padding: 9px 12px;
+}
+
+/* Camera Dropdown Menu */
+.hud-dropdown-wrap {
+  position: relative;
+}
+
+.hud-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 175px;
+  background: var(--bg-glass-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 6px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-ambient), var(--shadow-glow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.96);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hud-dropdown-menu.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.hud-dropdown-item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hud-dropdown-item:hover, .hud-dropdown-item.active {
+  background: rgba(165, 216, 255, 0.14);
+  color: #ffffff;
+}
+
+.hud-dropdown-item.active {
+  font-weight: 600;
+  color: var(--ice-blue);
+}
+
+/* ─── FLOATING MUSIC PLAYER HUD (BOTTOM) ────────────────────────────── */
+.music-player-hud {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  max-width: 580px;
+  width: calc(100% - 48px);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-pill);
+  padding: 10px 20px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-ambient);
+  transition: all 0.3s ease;
+}
+
+.music-player-hud:hover {
+  border-color: var(--border-glass-glow);
+  box-shadow: var(--shadow-ambient), var(--shadow-glow);
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.music-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.music-btn:hover {
+  background: rgba(165, 216, 255, 0.2);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.music-btn-play {
+  width: 42px;
+  height: 42px;
+  background: var(--ice-blue);
+  color: #030816;
+  border: none;
+  box-shadow: 0 0 18px rgba(165, 216, 255, 0.4);
+}
+
+.music-btn-play:hover {
+  background: #ffffff;
+  color: #030816;
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+}
+
+.music-info-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.music-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+.music-track-title {
+  color: #ffffff;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.02em;
+}
+
+.music-time-display {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+.music-progress-wrap {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.music-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #74c0fc, #a5d8ff);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 8px rgba(165, 216, 255, 0.6);
+  transition: width 0.1s linear;
+}
+
+.music-volume-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.music-volume-slider {
+  width: 65px;
+  height: 4px;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-pill);
+  outline: none;
+  cursor: pointer;
+}
+
+.music-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ice-blue);
+  box-shadow: 0 0 6px rgba(165, 216, 255, 0.8);
+  cursor: pointer;
+}
+
+.music-file-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.music-file-btn:hover {
+  background: rgba(165, 216, 255, 0.2);
+  transform: scale(1.08);
+}
+
+/* ─── SYNCHRONIZED FLOATING LYRICS OVERLAY ──────────────────────────── */
+.lyrics-overlay {
+  position: fixed;
+  top: 49%;
+  bottom: auto;
+  left: 7vw;
+  transform: translateY(-50%);
+  z-index: 90;
+  width: min(40vw, 560px);
+  text-align: left;
+  pointer-events: none;
+}
+
+.lyrics-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.lyric-line {
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: var(--font-serif);
+  letter-spacing: 0.02em;
+}
+
+.lyric-prev {
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  font-style: italic;
+  color: rgba(165, 194, 240, 0.45);
+  transform: translateY(4px);
+}
+
+.lyric-active {
+  font-size: clamp(2rem, 3.8vw, 3.65rem);
+  font-weight: 600;
+  font-style: italic;
+  color: #ffffff;
+  text-shadow: 0 0 24px rgba(165, 216, 255, 0.8), 0 0 50px rgba(116, 192, 252, 0.45);
+  line-height: 1.35;
+  padding: 5px 0;
+  border-radius: var(--radius-sm);
+  max-width: 100%;
+  text-align: left;
+}
+
+.lyric-active .lyric-text {
+  display: block;
+  will-change: opacity, transform, filter;
+}
+
+.lyric-active .lyric-text.lyric-leaving {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(-7px);
+  transition: opacity 0.23s ease-in, filter 0.23s ease-in, transform 0.23s ease-in;
+}
+
+.lyric-active .lyric-text.lyric-entering {
+  animation: lyric-arrive 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes lyric-arrive {
+  from { opacity: 0; filter: blur(6px); transform: translateY(10px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+.lyric-next {
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  font-style: italic;
+  color: rgba(165, 194, 240, 0.4);
+  transform: translateY(-4px);
+}
+
+/* ─── RESPONSIVE BREAKPOINTS ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hud-topbar {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+  }
+  .hud-logo-subtitle {
+    display: none;
+  }
+  .hud-btn-text, .hud-badge-key {
+    display: none;
+  }
+  .hud-btn {
+    padding: 8px 12px;
+  }
+  .music-player-hud {
+    bottom: 14px;
+    width: calc(100% - 28px);
+    padding: 8px 14px;
+  }
+  .music-volume-group {
+    display: none;
+  }
+  .lyrics-overlay {
+    top: 37%;
+    left: 6vw;
+    width: min(76vw, 380px);
+  }
+  .lyric-active {
+    font-size: clamp(2rem, 7vw, 2.8rem);
+  }
+  .lyric-prev, .lyric-next {
+    font-size: 0.9rem;
+  }
+}
